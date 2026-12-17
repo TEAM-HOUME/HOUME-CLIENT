@@ -68,6 +68,15 @@ export const COMPARE_ERROR_CONTENT: Record<
     buttonLabel: '다시 시도하기',
     action: COMPARE_ERROR_ACTION.RETRY,
   },
+  [COMPARE_ERROR_CASE.IMAGE_UNAVAILABLE]: {
+    title: '상품 사진을 불러오지 못했어요',
+    description: [
+      '쇼핑몰에서 상품 사진을 가져오지 못했어요.',
+      '잠시 후 다시 시도하거나 다른 링크로 검색해주세요.',
+    ],
+    buttonLabel: '다시 시도하기',
+    action: COMPARE_ERROR_ACTION.RETRY,
+  },
   [COMPARE_ERROR_CASE.INVALID_FORMAT]: {
     title: '링크 형식이 올바르지 않아요',
     description: [
@@ -98,6 +107,8 @@ const ERROR_CASE_BY_CODE: Readonly<Partial<Record<number, CompareErrorCase>>> =
     [COMPARE_REQUEST_ERROR_CODE.PRODUCT_SALE_ENDED]:
       COMPARE_ERROR_CASE.PRODUCT_UNAVAILABLE,
     [COMPARE_REQUEST_ERROR_CODE.PAGE_LOAD_FAILED]: COMPARE_ERROR_CASE.TEMPORARY,
+    [COMPARE_REQUEST_ERROR_CODE.ORIGINAL_IMAGE_UNAVAILABLE]:
+      COMPARE_ERROR_CASE.IMAGE_UNAVAILABLE,
     [COMPARE_REQUEST_ERROR_CODE.FORBIDDEN_URL]:
       COMPARE_ERROR_CASE.SCRAPING_BLOCKED,
     [COMPARE_REQUEST_ERROR_CODE.SCRAPING_BLOCKED]:
