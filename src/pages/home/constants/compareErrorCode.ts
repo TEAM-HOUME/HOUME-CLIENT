@@ -33,6 +33,8 @@ export const COMPARE_REQUEST_ERROR_CODE = {
   UNSUPPORTED_URL: 40400,
   /** 502 — 상품 페이지를 불러오지 못함. job 생성 시점에 거절된다 (실측). 재시도하면 될 수 있는 실패 */
   PAGE_LOAD_FAILED: 50204,
+  /** 원본 상품 사진을 불러오지 못함. FAILED job의 errorCode로 온다. 재시도하면 될 수 있는 실패 */
+  ORIGINAL_IMAGE_UNAVAILABLE: 50205,
   /** 비교 처리 시간 초과 (2026-08-27 서버 명세) */
   TIMEOUT: 50025,
   /** 비교 검색 단계 오류 */
@@ -49,6 +51,7 @@ export const COMPARE_ERROR_CASE = {
   COMPARE_FAILED: 'compareFailed',
   BUSY: 'busy',
   TEMPORARY: 'temporary',
+  IMAGE_UNAVAILABLE: 'imageUnavailable',
   INVALID_FORMAT: 'invalidFormat',
   INVALID_LINK: 'invalidLink',
 } as const;
